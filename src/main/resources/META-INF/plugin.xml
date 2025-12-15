@@ -1,0 +1,44 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>holooooo.ccbalance</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>CC Balance</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/holooooo">holooooo</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        在IDE底部状态栏显示Claude Code余额信息。<br><br>
+        功能：<br>
+        <ul>
+            <li>实时显示今日余额</li>
+            <li>支持自定义刷新间隔（默认1分钟）</li>
+            <li>点击查看详细信息和设置</li>
+            <li>支持Cookie配置和登录引导</li>
+        </ul>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.MyMessageBundle</resource-bundle>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 状态栏Widget -->
+        <statusBarWidgetFactory id="CCBalanceStatusBarWidget"
+                                implementation="holooooo.ccbalance.CCBalanceStatusBarWidgetFactory"
+                                order="after positionWidget"/>
+
+        <!-- 应用级服务 -->
+        <applicationService serviceImplementation="holooooo.ccbalance.CCBalanceSettingsState"/>
+        <applicationService serviceImplementation="holooooo.ccbalance.BalanceApiService"/>
+    </extensions>
+</idea-plugin>
